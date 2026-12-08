@@ -4,7 +4,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 
 import Auth from './components/Auth';
 import Navbar from './components/Navbar';
-import Feed from './pages/Feed';
+import Feed from './pages/feed';
 import PostFood from './pages/PostFood';
 import MyActivity from './pages/MyActivity';
 
