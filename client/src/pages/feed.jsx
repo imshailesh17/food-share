@@ -26,8 +26,8 @@ function Feed({ token }) {
   const fetchPosts = async (areaToSearch = '') => {
     try {
       const url = areaToSearch 
-        ? `http://localhost:5000/api/posts?area=${areaToSearch}` 
-        : 'http://localhost:5000/api/posts';
+        ? `https://food-share-api-7wae.onrender.com/api/posts?area=${areaToSearch}` 
+        : 'https://food-share-api-7wae.onrender.com/api/posts';
       const response = await axios.get(url);
       setPosts(response.data);
     } catch (err) {

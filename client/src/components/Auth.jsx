@@ -12,7 +12,7 @@ function Auth({ onLogin }) {
     setError('');
     try {
       if (isLoginView) {
-        const res = await axios.post('http://localhost:5000/api/auth/login', {
+        const res = await axios.post('https://food-share-api-7wae.onrender.com/api/auth/login', {
           phone: authForm.phone,
           password: authForm.password
         });
@@ -21,7 +21,7 @@ function Auth({ onLogin }) {
         onLogin(res.data.token, res.data.user);
         toast.success(`Welcome back!`);
       } else {
-        await axios.post('http://localhost:5000/api/auth/register', authForm);
+        await axios.post('https://food-share-api-7wae.onrender.com/api/auth/register', authForm);
         toast.success("Registration successful! Please log in.");
         setIsLoginView(true);
         setAuthForm({ ...authForm, password: '' }); 

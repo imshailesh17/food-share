@@ -10,8 +10,8 @@ function MyActivity({ token }) {
     try {
       const headers = { Authorization: `Bearer ${token}` };
       const [postsRes, claimsRes] = await Promise.all([
-        axios.get('http://localhost:5000/api/my-posts', { headers }),
-        axios.get('http://localhost:5000/api/my-claims', { headers })
+        axios.get('https://food-share-api-7wae.onrender.com/api/my-posts', { headers }),
+        axios.get('https://food-share-api-7wae.onrender.com/api/my-claims', { headers })
       ]);
       setMyPosts(postsRes.data);
       setMyClaims(claimsRes.data);
@@ -29,7 +29,7 @@ function MyActivity({ token }) {
   const handleComplete = async (postId) => {
     if (!window.confirm("Are you sure you want to mark this food as picked up?")) return;
     try {
-      await axios.put(`http://localhost:5000/api/posts/${postId}/complete`, {}, {
+      await axios.put(`https://food-share-api-7wae.onrender.com/api/posts/${postId}/complete`, {}, {
         headers: { Authorization: `Bearer ${token}` }
       });
       fetchActivity(); // Refresh the list
@@ -41,7 +41,7 @@ function MyActivity({ token }) {
   const handleDelete = async (postId) => {
     if (!window.confirm("Are you sure you want to delete this post permanently?")) return;
     try {
-      await axios.delete(`http://localhost:5000/api/posts/${postId}`, {
+      await axios.delete(`https://food-share-api-7wae.onrender.com/api/posts/${postId}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       fetchActivity(); // Refresh the list

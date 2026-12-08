@@ -53,7 +53,7 @@ function PostForm({ token, onPostAdded }) {
     }
 
     try {
-      await axios.post('http://localhost:5000/api/posts', formData, {
+      await axios.post('https://food-share-api-7wae.onrender.com/api/posts', formData, {
         headers: { 
           Authorization: `Bearer ${token}`,
           'Content-Type': 'multipart/form-data' 

@@ -29,7 +29,7 @@ function FoodCard({ post, token, userLocation, onClaimSuccess }) {
     setIsSubmitting(true);
     try {
       await axios.post(
-        `http://localhost:5000/api/posts/${post.id}/claim`, 
+        `https://food-share-api-7wae.onrender.com/api/posts/${post.id}/claim`, 
         { people_count: parseInt(peopleCount) },
         { headers: { Authorization: `Bearer ${token}` } }
       );
