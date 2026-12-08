@@ -42,6 +42,9 @@ const pool = mysql.createPool({
     database: process.env.DB_NAME,
     waitForConnections: true,
     connectionLimit: 10,
+    ssl: {
+        rejectUnauthorized: true
+    }
 });
 
 // Middleware to verify JWT token
